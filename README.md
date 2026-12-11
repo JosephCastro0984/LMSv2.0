@@ -36,6 +36,16 @@ build command `npm run build`, output folder `dist`). Add the two `VITE_` variab
 host's environment settings, then put the live address in
 Supabase > Authentication > URL Configuration > Site URL.
 
+The admin member-registration endpoint must also be deployed to the same Supabase project:
+
+```powershell
+npx supabase login
+npx supabase functions deploy create-member --project-ref <project-ref>
+```
+
+The project ref is the subdomain in `VITE_SUPABASE_URL`. The function uses Supabase's
+`SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` function secrets.
+
 ## Where the old code went
 
 | Old (index.html / app.js)                         | New                                          |

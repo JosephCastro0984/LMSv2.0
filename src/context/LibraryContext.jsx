@@ -368,7 +368,17 @@ export function LibraryProvider({ children }) {
       const { data, error } = await supabase.functions.invoke('create-member', {
         body: { name, email: cleanEmail, password, role: memberRole, department },
       })
-      if (error) throw error
+      if (error) {
+        const response = error.context
+        if (
+          response instanceof Response &&
+          response.headers.get('content-type')?.includes('application/json')
+        ) {
+          const payload = await response.clone().json()
+          if (typeof payload?.error === 'string') throw new Error(payload.error)
+        }
+        throw error
+      }
       if (data?.error) throw new Error(data.error)
 
       await loadLibraryData()
