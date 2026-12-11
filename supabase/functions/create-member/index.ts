@@ -104,7 +104,7 @@ Deno.serve(async (request) => {
       return jsonResponse({ error: "Select a department for student members." }, 400);
     }
 
-    const { data: existingMember, error: memberLookupError } = await adminClient
+    const { data: existingMember, error: memberLookupError } = await userClient
       .from("members")
       .select("id")
       .ilike("email", email)
@@ -134,7 +134,7 @@ Deno.serve(async (request) => {
     }
 
     const userId = created.user.id;
-    const { data: member, error: profileLookupError } = await adminClient
+    const { data: member, error: profileLookupError } = await userClient
       .from("members")
       .select("id")
       .eq("auth_user_id", userId)
@@ -145,22 +145,11 @@ Deno.serve(async (request) => {
       if (cleanupError) console.error("Could not roll back the created auth user:", cleanupError);
       return jsonResponse({ error: "Could not create the member profile." }, 500);
     }
-
     if (!member) {
-      const { error: profileInsertError } = await adminClient.from("members").insert({
-        auth_user_id: userId,
-        name,
-        email,
-        role,
-        department,
-        joined_date: new Date().toISOString().slice(0, 10),
-      });
-      if (profileInsertError) {
-        console.error("Could not create the member profile:", profileInsertError);
-        const { error: cleanupError } = await adminClient.auth.admin.deleteUser(userId);
-        if (cleanupError) console.error("Could not roll back the created auth user:", cleanupError);
-        return jsonResponse({ error: "Could not create the member profile." }, 500);
-      }
+      console.error("Auth user was created without the expected member profile.");
+      const { error: cleanupError } = await adminClient.auth.admin.deleteUser(userId);
+      if (cleanupError) console.error("Could not roll back the created auth user:", cleanupError);
+      return jsonResponse({ error: "Could not create the member profile." }, 500);
     }
 
     return jsonResponse({ userId });
