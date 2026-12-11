@@ -42,6 +42,7 @@ Deno.serve(async (request) => {
   const accessToken = authorization.replace(/^Bearer\s+/i, "");
 
   const userClient = createClient(supabaseUrl, anonKey, {
+    global: { headers: { Authorization: authorization } },
     auth: { autoRefreshToken: false, persistSession: false },
   });
   const adminClient = createClient(supabaseUrl, serviceRoleKey, {
@@ -54,7 +55,7 @@ Deno.serve(async (request) => {
       return jsonResponse({ error: "Authentication required." }, 401);
     }
 
-    const { data: admin, error: adminError } = await adminClient
+    const { data: admin, error: adminError } = await userClient
       .from("admins")
       .select("auth_user_id")
       .eq("auth_user_id", authData.user.id)
