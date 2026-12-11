@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==================== THEME VARIABLES ==================== */
+/* Dark mode (default) */
+:root {
+  --c-bg: 9 13 22;
+  --c-sidebar: 15 23 42;
+  --c-card: 22 31 48;
+  --c-border: 35 47 72;
+  --c-hover: 30 41 61;
+  --c-input: 13 19 34;
+  --c-strong: 255 255 255;
+  --scroll-thumb-hover: #374151;
+  color-scheme: dark;
+}
+
+/* Light mode */
+html:not(.dark) {
+  --c-bg: 241 245 249;
+  --c-sidebar: 255 255 255;
+  --c-card: 255 255 255;
+  --c-border: 226 232 240;
+  --c-hover: 237 242 247;
+  --c-input: 248 250 252;
+  --c-strong: 15 23 42;
+  --scroll-thumb-hover: #cbd5e1;
+  color-scheme: light;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--c-bg));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-border));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+}
+
+/* Smooth theme switch */
+body, aside, header, main, input, select, textarea, button, table, th, td {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Custom Transitions */
+.nav-active {
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.18) 0%, rgba(99, 102, 241, 0.05) 100%);
+  border-left: 3px solid #6366f1;
+  color: #ffffff !important;
+}
+
+/* ==================== LIGHT MODE OVERRIDES ==================== */
+/* Text greys (written for a dark background) */
+html:not(.dark) .text-gray-100,
+html:not(.dark) .hover\:text-gray-100:hover,
+html:not(.dark) .hover\:text-gray-200:hover { color: #0f172a; }
+html:not(.dark) .text-gray-200 { color: #1e293b; }
+html:not(.dark) .text-gray-300 { color: #334155; }
+html:not(.dark) .text-gray-400 { color: #475569; }
+html:not(.dark) .text-gray-500 { color: #64748b; }
+html:not(.dark) .text-gray-600 { color: #94a3b8; }
+
+/* Accent text: darker shades so they stay readable on white */
+html:not(.dark) .text-emerald-400 { color: #059669; }
+html:not(.dark) .text-emerald-300 { color: #047857; }
+html:not(.dark) .text-rose-400    { color: #e11d48; }
+html:not(.dark) .text-rose-500    { color: #be123c; }
+html:not(.dark) .text-sky-400     { color: #0284c7; }
+html:not(.dark) .text-amber-400   { color: #b45309; }
+html:not(.dark) .text-indigo-400  { color: #4f46e5; }
+
+/* Active sidebar item */
+html:not(.dark) .nav-active {
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.14) 0%, rgba(99, 102, 241, 0.03) 100%);
+  color: #4338ca !important;
+}
+
+/* Soft card elevation on light backgrounds */
+html:not(.dark) .bg-dark-card { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); }
+
+/* Dark-green gradient tints become soft mint tints */
+html:not(.dark) .to-emerald-950\/30,
+html:not(.dark) .to-emerald-950\/40 {
+  --tw-gradient-to: rgb(209 250 229 / 0.7) var(--tw-gradient-to-position);
+}
